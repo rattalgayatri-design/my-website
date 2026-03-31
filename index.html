@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Diary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #6c63ff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #6c63ff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .entry {
+      background: #fafafa;
+      padding: 10px;
+      margin-top: 10px;
+      border-left: 4px solid #6c63ff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>My Personal Diary</h1>
+</header>
+
+<div class="container">
+  <h2>Write a new entry</h2>
+  <textarea id="diaryInput" placeholder="Write your thoughts..."></textarea>
+  <button onclick="addEntry()">Save Entry</button>
+
+  <h2>Your Entries</h2>
+  <div id="entries"></div>
+</div>
+
+<script>
+  function addEntry() {
+    const input = document.getElementById('diaryInput');
+    const text = input.value.trim();
+
+    if (text === '') {
+      alert('Please write something!');
+      return;
+    }
+
+    const entryDiv = document.createElement('div');
+    entryDiv.className = 'entry';
+
+    const date = new Date().toLocaleString();
+    entryDiv.innerHTML = `<strong>${date}</strong><p>${text}</p>`;
+
+    document.getElementById('entries').prepend(entryDiv);
+
+    input.value = '';
+  }
+</script>
+
+</body>
+</html>
+
+
